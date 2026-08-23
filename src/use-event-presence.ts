@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import type { RealtimeChannel, SupabaseClient } from "@supabase/supabase-js";
+import { useEffect, useState } from "react";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import type { EventPresence, PresenceStatus } from "./types";
 
 /**
@@ -23,7 +23,6 @@ export function useEventPresence(
   const [online, setOnline] = useState<Set<string>>(new Set());
   const [status, setStatus] = useState<PresenceStatus>("connecting");
   const [version, setVersion] = useState(0);
-  const channelRef = useRef<RealtimeChannel | null>(null);
 
   useEffect(() => {
     if (!supabase || !channelKey || !selfId) return;
@@ -31,7 +30,6 @@ export function useEventPresence(
     const channel = supabase.channel(`presence:${channelKey}`, {
       config: { presence: { key: selfId } },
     });
-    channelRef.current = channel;
 
     const readState = () => {
       const state = channel.presenceState();
@@ -66,7 +64,6 @@ export function useEventPresence(
     return () => {
       document.removeEventListener("visibilitychange", onVisible);
       void supabase.removeChannel(channel);
-      channelRef.current = null;
     };
   }, [supabase, channelKey, selfId]);
 

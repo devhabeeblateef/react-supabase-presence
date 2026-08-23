@@ -2,7 +2,10 @@
 
 React hook for Supabase Realtime Presence with an explicit connection state machine.
 
+**[Live demo](https://react-supabase-presence-demo.vercel.app)** · [Examples](./examples)
+
 [![npm](https://img.shields.io/npm/v/react-supabase-presence)](https://www.npmjs.com/package/react-supabase-presence)
+[![demo](https://img.shields.io/badge/demo-live-c8f35a)](https://react-supabase-presence-demo.vercel.app)
 [![license](https://img.shields.io/npm/l/react-supabase-presence)](./LICENSE)
 [![types](https://img.shields.io/badge/types-TypeScript-3178C6)](./dist/index.d.ts)
 
@@ -23,7 +26,7 @@ Extracted from production use in an event networking product.
 npm install react-supabase-presence
 ```
 
-Peer dependencies: `react` (>= 18) and `@supabase/supabase-js` (^2.40).
+Peer dependencies: `react` (^18 or ^19) and `@supabase/supabase-js` (^2.40). No production dependencies and no install scripts.
 
 ## Quick start
 
@@ -126,7 +129,28 @@ Visibility changes re-track presence but do not change `status`.
 
 ## Demo
 
-A live demo is coming next. This section will link to it as soon as it is published.
+**[Open the live demo](https://react-supabase-presence-demo.vercel.app)**
+
+No URL or API key. The occupancy board is a live playground of `useEventPresence` and shows:
+
+- Current connection state (`connecting` / `connected` / `reconnecting`)
+- Who is present on the channel
+- What happens when you open a second tab, close a tab, or simulate a network drop
+- A short explanation of the state transitions
+
+Open a second tab on the same page to see the roster move. Optionally point the board at your own Supabase project from the footer.
+
+```bash
+npm run demo
+```
+
+Copy-paste samples live in [`examples/`](./examples).
+
+## Security
+
+This package is a client hook only: it never runs install scripts, phones home, or adds transitive runtime dependencies. You pass in your own `SupabaseClient`.
+
+See [SECURITY.md](./SECURITY.md) to report a vulnerability.
 
 ## License
 

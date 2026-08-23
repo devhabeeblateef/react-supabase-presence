@@ -1,16 +1,15 @@
+import { useState, useEffect } from 'react';
+
 // src/use-event-presence.ts
-import { useEffect, useRef, useState } from "react";
 function useEventPresence(supabase, channelKey, selfId) {
   const [online, setOnline] = useState(/* @__PURE__ */ new Set());
   const [status, setStatus] = useState("connecting");
   const [version, setVersion] = useState(0);
-  const channelRef = useRef(null);
   useEffect(() => {
     if (!supabase || !channelKey || !selfId) return;
     const channel = supabase.channel(`presence:${channelKey}`, {
       config: { presence: { key: selfId } }
     });
-    channelRef.current = channel;
     const readState = () => {
       const state = channel.presenceState();
       setOnline(new Set(Object.keys(state)));
@@ -33,11 +32,9 @@ function useEventPresence(supabase, channelKey, selfId) {
     return () => {
       document.removeEventListener("visibilitychange", onVisible);
       void supabase.removeChannel(channel);
-      channelRef.current = null;
     };
   }, [supabase, channelKey, selfId]);
   return { online, status, version };
 }
-export {
-  useEventPresence
-};
+
+export { useEventPresence };
