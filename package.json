@@ -1,0 +1,61 @@
+{
+  "name": "react-supabase-presence",
+  "version": "0.1.0",
+  "description": "React hook for Supabase Realtime Presence with an explicit connection state machine.",
+  "license": "MIT",
+  "author": "Habeeb Lateef",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/devhabeeblateef/react-supabase-presence.git"
+  },
+  "bugs": {
+    "url": "https://github.com/devhabeeblateef/react-supabase-presence/issues"
+  },
+  "homepage": "https://github.com/devhabeeblateef/react-supabase-presence#readme",
+  "keywords": [
+    "react",
+    "supabase",
+    "presence",
+    "realtime",
+    "hooks",
+    "state-machine"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts --clean",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "@supabase/supabase-js": "^2.40.0",
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "@supabase/supabase-js": "^2.40.0",
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.0.0"
+  },
+  "sideEffects": false
+}
