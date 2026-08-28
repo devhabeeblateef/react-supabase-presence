@@ -1,7 +1,13 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { useEventPresence } from "react-supabase-presence";
-import type { PresenceStatus } from "react-supabase-presence";
+import {
+  useEventChat,
+  useEventPresence,
+} from "@devhabeeblateef/react-supabase-presence";
+import type {
+  ChatMessage,
+  PresenceStatus,
+} from "@devhabeeblateef/react-supabase-presence";
 import {
   clearConfig,
   getTabIdentity,
@@ -11,7 +17,7 @@ import {
   writeRoom,
   type DemoConfig,
 } from "./config";
-import { createLocalPresenceClient } from "./local-presence-client";
+import { createLocalRealtimeClient } from "./local-realtime-client";
 import {
   emptyStats,
   formatStat,
@@ -48,11 +54,15 @@ const STATES: { id: PresenceStatus; label: string; blurb: string }[] = [
   },
 ];
 
-function nowStamp(): string {
-  const d = new Date();
+function stampFrom(at: number): string {
+  const d = new Date(at);
   return [d.getHours(), d.getMinutes(), d.getSeconds()]
     .map((n) => String(n).padStart(2, "0"))
     .join(":");
+}
+
+function nowStamp(): string {
+  return stampFrom(Date.now());
 }
 
 function hueFromId(id: string): number {
@@ -110,7 +120,7 @@ function Header({ stats }: { stats: PackageStats }) {
       <div className="brand-block">
         <p className="brand">react-supabase-presence</p>
         <p className="sub">
-          v{stats.version} · {stats.license} · live occupancy
+          v{stats.version} · {stats.license} · occupancy + live chat
         </p>
       </div>
       <nav className="nav">
@@ -202,7 +212,7 @@ function Board({
   const supabase = useMemo<SupabaseClient>(
     () =>
       config.kind === "playground"
-        ? createLocalPresenceClient()
+        ? createLocalRealtimeClient()
         : createClient(config.url, config.key),
     [config]
   );
@@ -212,6 +222,11 @@ function Board({
     room,
     selfId
   );
+  const {
+    messages,
+    status: chatStatus,
+    send,
+  } = useEventChat(supabase, room, selfId);
 
   function pushLog(kind: LogKind, text: string) {
     logId.current += 1;
@@ -274,7 +289,7 @@ function Board({
   }
 
   function openSecondTab() {
-    window.open(window.location.href, "_blank", "noopener,noreferrer");
+    window.open(window.location.href, "_blank");
     pushLog("info", "opened a second tab — watch for a join");
   }
 
@@ -308,6 +323,7 @@ function Board({
         </div>
         <p className="meta">
           <span>{online.size} present</span>
+          <span>{messages.length} chats</span>
           <span>v{version}</span>
           <span>room {room}</span>
           <span className="you-chip">{selfId}</span>
@@ -392,6 +408,13 @@ function Board({
         )}
       </section>
 
+      <ChatPanel
+        selfId={selfId}
+        messages={messages}
+        status={chatStatus}
+        send={send}
+      />
+
       <section className="panel try-panel">
         <header className="panel-head">
           <h2>Try this</h2>
@@ -400,6 +423,10 @@ function Board({
           <li>
             <strong>Open a second tab.</strong> Each tab gets its own identity.
             Watch a join land on the roster and the version tick.
+          </li>
+          <li>
+            <strong>Send a chat.</strong> Broadcast lands in every tab on this
+            room. History is in-memory only — refresh clears it.
           </li>
           <li>
             <strong>Close that tab.</strong> Presence untracks. The other name
@@ -460,7 +487,7 @@ function Board({
       <footer className="foot">
         <p>
           {config.kind === "playground"
-            ? "This playground uses the real hook over BroadcastChannel in your browser — no URL or key."
+            ? "This playground uses the real hooks over BroadcastChannel in your browser — no URL or key."
             : config.source === "env"
               ? "Using VITE_SUPABASE_* from the environment."
               : "Using a Supabase project stored in this browser."}{" "}
@@ -480,6 +507,90 @@ function Board({
         )}
       </footer>
     </main>
+  );
+}
+
+function ChatPanel({
+  selfId,
+  messages,
+  status,
+  send,
+}: {
+  selfId: string;
+  messages: ChatMessage[];
+  status: PresenceStatus;
+  send: (text: string) => Promise<void>;
+}) {
+  const [draft, setDraft] = useState("");
+  const listRef = useRef<HTMLUListElement>(null);
+  const connected = status === "connected";
+
+  useEffect(() => {
+    const el = listRef.current;
+    if (!el) return;
+    el.scrollTop = el.scrollHeight;
+  }, [messages]);
+
+  function submit(event: FormEvent) {
+    event.preventDefault();
+    const text = draft;
+    setDraft("");
+    void send(text);
+  }
+
+  return (
+    <section className="panel chat-panel">
+      <header className="panel-head">
+        <h2>Live chat</h2>
+        <span>{status}</span>
+      </header>
+      {messages.length === 0 ? (
+        <p className="empty chat-body">
+          No messages yet. Open a second tab and say hello — chat is ephemeral
+          Broadcast, not a table.
+        </p>
+      ) : (
+        <ul className="chat-list chat-body" ref={listRef}>
+          {messages.map((item) => {
+            const mine = item.userId === selfId;
+            return (
+              <li key={item.id} className={mine ? "you" : undefined}>
+                <span
+                  className="avatar"
+                  style={{ ["--h" as string]: String(hueFromId(item.userId)) }}
+                />
+                <div>
+                  <p className="chat-meta">
+                    <strong>{mine ? `${item.userId} (you)` : item.userId}</strong>
+                    <time dateTime={new Date(item.at).toISOString()}>
+                      {stampFrom(item.at)}
+                    </time>
+                  </p>
+                  <p className="chat-text">{item.text}</p>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      <form className="chat-compose" onSubmit={submit}>
+        <label className="sr-only" htmlFor="chat-draft">
+          Message
+        </label>
+        <input
+          id="chat-draft"
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          maxLength={500}
+          placeholder={connected ? "Message this room" : "Waiting to connect…"}
+          disabled={!connected}
+          autoComplete="off"
+        />
+        <button type="submit" disabled={!connected || draft.trim().length === 0}>
+          Send
+        </button>
+      </form>
+    </section>
   );
 }
 
@@ -508,7 +619,7 @@ function ProjectForm({ onSave }: { onSave: (url: string, key: string) => void })
     <details className="project-form">
       <summary>Optional: point this board at your Supabase project</summary>
       <p>
-        The hook never takes a URL or key — only a client. This form is just
+        The hooks never take a URL or key — only a client. This form is just
         how the standalone demo builds one.
       </p>
       <form onSubmit={submit}>

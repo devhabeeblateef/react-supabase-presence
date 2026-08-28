@@ -1,5 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
-import { useEventPresence } from "react-supabase-presence";
+import { useEventPresence } from "@devhabeeblateef/react-supabase-presence";
 
 const supabase = createClient(
   "https://YOUR_PROJECT.supabase.co",

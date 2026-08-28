@@ -1,7 +1,7 @@
 {
-  "name": "react-supabase-presence",
-  "version": "0.1.1",
-  "description": "React hook for Supabase Realtime Presence with an explicit connection state machine.",
+  "name": "@devhabeeblateef/react-supabase-presence",
+  "version": "0.2.0",
+  "description": "React hooks for Supabase Realtime Presence and ephemeral live chat, with an explicit connection state machine.",
   "license": "MIT",
   "author": {
     "name": "Habeeb Lateef",
@@ -9,7 +9,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/devhabeeblateef/react-supabase-presence.git"
+    "url": "https://github.com/devhabeeblateef/react-supabase-presence.git"
   },
   "bugs": {
     "url": "https://github.com/devhabeeblateef/react-supabase-presence/issues"
@@ -19,6 +19,9 @@
     "react",
     "supabase",
     "presence",
+    "chat",
+    "livechat",
+    "broadcast",
     "realtime",
     "hooks",
     "state-machine"
@@ -48,7 +51,8 @@
     "LICENSE",
     "README.md",
     "CHANGELOG.md",
-    "SECURITY.md"
+    "SECURITY.md",
+    "CONTRIBUTING.md"
   ],
   "scripts": {
     "build": "tsup",

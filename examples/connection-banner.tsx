@@ -1,6 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { useEventPresence } from "react-supabase-presence";
-import type { PresenceStatus } from "react-supabase-presence";
+import { useEventPresence } from "@devhabeeblateef/react-supabase-presence";
+import type { PresenceStatus } from "@devhabeeblateef/react-supabase-presence";
 
 const COPY: Record<PresenceStatus, string> = {
   connecting: "Opening the presence channel…",

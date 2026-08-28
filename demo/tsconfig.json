@@ -16,7 +16,8 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
     "paths": {
-      "react-supabase-presence": ["../src/index.ts"]
+      "react-supabase-presence": ["../src/index.ts"],
+      "@devhabeeblateef/react-supabase-presence": ["../src/index.ts"]
     }
   },
   "include": ["src"]

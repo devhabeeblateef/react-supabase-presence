@@ -159,7 +159,8 @@ a:focus-visible {
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
   grid-template-areas:
     "signal roster"
-    "try roster"
+    "chat roster"
+    "try try"
     "machine machine"
     "log log"
     "foot foot";
@@ -338,6 +339,99 @@ input {
   grid-area: try;
 }
 
+.chat-panel {
+  grid-area: chat;
+  display: flex;
+  flex-direction: column;
+  min-height: 320px;
+  max-height: 440px;
+}
+
+.chat-body {
+  flex: 1;
+  min-height: 0;
+}
+
+.chat-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: auto;
+}
+
+.chat-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.chat-list li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.chat-list .you {
+  color: var(--you);
+}
+
+.chat-list .avatar {
+  margin-top: 5px;
+}
+
+.chat-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 0;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.chat-meta strong {
+  font-weight: 500;
+}
+
+.chat-meta time {
+  color: var(--muted);
+}
+
+.chat-text {
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.chat-compose {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.chat-compose input {
+  flex: 1;
+  min-width: 0;
+}
+
+.chat-compose button:disabled {
+  cursor: not-allowed;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .machine {
   grid-area: machine;
 }
@@ -422,6 +516,12 @@ input {
 .try {
   display: grid;
   gap: 12px;
+}
+
+@media (min-width: 721px) {
+  .try {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 .try li {
@@ -628,10 +728,15 @@ code {
     grid-template-areas:
       "signal"
       "roster"
+      "chat"
       "try"
       "machine"
       "log"
       "foot";
+  }
+
+  .chat-panel {
+    max-height: 360px;
   }
 }
 

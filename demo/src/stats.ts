@@ -1,5 +1,6 @@
 export const NPM_PACKAGE =
-  import.meta.env.VITE_NPM_PACKAGE?.trim() || "react-supabase-presence";
+  import.meta.env.VITE_NPM_PACKAGE?.trim() ||
+  "@devhabeeblateef/react-supabase-presence";
 
 export const GITHUB_REPO =
   import.meta.env.VITE_GITHUB_REPO?.trim() ||
@@ -67,7 +68,7 @@ function applyOverrides(base: PackageStats): PackageStats {
 
 function emptyStats(): PackageStats {
   return applyOverrides({
-    version: "0.1.0",
+    version: "0.2.0",
     license: "MIT",
     weeklyDownloads: null,
     monthlyDownloads: null,
@@ -135,7 +136,7 @@ export async function loadPackageStats(): Promise<PackageStats> {
   ]);
 
   const stats = applyOverrides({
-    version: npmPkg?.["dist-tags"]?.latest ?? "0.1.0",
+    version: npmPkg?.["dist-tags"]?.latest ?? "0.2.0",
     license:
       npmPkg?.license ??
       (repo?.license?.spdx_id && repo.license.spdx_id !== "NOASSERTION"

@@ -1,0 +1,34 @@
+{
+  "name": "react-supabase-presence",
+  "version": "0.1.1",
+  "description": "Deprecated. Use @devhabeeblateef/react-supabase-presence instead.",
+  "license": "MIT",
+  "author": {
+    "name": "Habeeb Lateef",
+    "url": "https://github.com/devhabeeblateef"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/devhabeeblateef/react-supabase-presence.git"
+  },
+  "bugs": {
+    "url": "https://github.com/devhabeeblateef/react-supabase-presence/issues"
+  },
+  "homepage": "https://www.npmjs.com/package/@devhabeeblateef/react-supabase-presence",
+  "keywords": [
+    "deprecated",
+    "react",
+    "supabase",
+    "presence"
+  ],
+  "type": "module",
+  "main": "./index.js",
+  "files": [
+    "index.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

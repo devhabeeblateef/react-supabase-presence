@@ -4,13 +4,14 @@
 
 | Version | Supported |
 | ------- | --------- |
+| 0.2.x   | Yes       |
 | 0.1.x   | Yes       |
 
 ## Reporting a vulnerability
 
 Please **do not** open a public GitHub issue for security reports.
 
-Email the maintainer via the address on [the npm package page](https://www.npmjs.com/package/react-supabase-presence), or open a [private GitHub security advisory](https://github.com/devhabeeblateef/react-supabase-presence/security/advisories/new).
+Email the maintainer via GitHub, or open a [private GitHub security advisory](https://github.com/devhabeeblateef/react-supabase-presence/security/advisories/new).
 
 Include:
 
@@ -22,6 +23,6 @@ You should hear back within 7 days. If the report is confirmed, a patched releas
 
 ## What this package does not do
 
-`react-supabase-presence` is a client-side React hook. It has **no install scripts**, **no production dependencies**, and **no telemetry**. It only talks to the `SupabaseClient` you pass in.
+`react-supabase-presence` is a client-side React library. It has **no install scripts**, **no production dependencies**, and **no telemetry**. It only talks to the `SupabaseClient` you pass in.
 
 Realtime authorization, Row Level Security, and who may join a channel are configured in your Supabase project, not in this library.
